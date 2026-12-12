@@ -10,7 +10,10 @@
   </style>
 </head>
 <body>
-  <header><a href="{% url 'tickets:liste' %}">Mes tickets</a></header>
+  <header><a href="{% url 'tickets:liste' %}">Mes tickets</a>
+<a href="{% url 'tickets:liste' %}">Mes tickets</a> ·
+<a href="{% url 'tickets:tableau' %}">Tableau</a>
+</header>
   <main>{% block contenu %}{% endblock %}</main>
 </body>
 </html>

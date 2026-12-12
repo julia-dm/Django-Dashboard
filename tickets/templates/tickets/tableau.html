@@ -1,0 +1,17 @@
+{% extends "tickets/base.html" %}
+
+{% block contenu %}
+<h1>Tableau</h1>
+<div class="colonnes">
+  {% for colonne in colonnes %}
+    <section class="colonne">
+      <h2>{{ colonne.libelle }} ({{ colonne.tickets|length }})</h2>
+      {% for ticket in colonne.tickets %}
+        <p><a href="{% url 'tickets:detail' ticket.pk %}">{{ ticket.titre }}</a></p>
+      {% empty %}
+        <p>Rien ici.</p>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}
