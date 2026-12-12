@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Connexion</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f5f8; margin: 0; }
+    .carte { max-width: 380px; margin: 4rem auto; background: #fff; border: 1px solid #e6e8ee;
+             border-radius: 16px; padding: 2rem; }
+    h1 { margin: 0 0 1.2rem; font-size: 1.5rem; }
+    label { display: block; font-size: .85rem; color: #6b7280; margin-bottom: .25rem; }
+    input { width: 100%; box-sizing: border-box; padding: .55rem .7rem; border: 1px solid #e6e8ee;
+            border-radius: 10px; margin-bottom: 1rem; font: inherit; }
+    button { width: 100%; padding: .65rem; border: 0; border-radius: 10px; background: #6366f1;
+             color: #fff; font-weight: 600; font: inherit; cursor: pointer; }
+    .erreur { color: #ef4444; font-size: .9rem; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <div class="carte">
+    <h1>Connexion</h1>
+
+    {% if form.errors %}
+      <p class="erreur">Nom d'utilisateur ou mot de passe incorrect.</p>
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <label for="id_username">Nom d'utilisateur</label>
+      {{ form.username }}
+      <label for="id_password">Mot de passe</label>
+      {{ form.password }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button>Se connecter</button>
+    </form>
+  </div>
+</body>
+</html>
