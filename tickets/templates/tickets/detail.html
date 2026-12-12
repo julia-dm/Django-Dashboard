@@ -1,0 +1,14 @@
+{% extends "tickets/base.html" %}
+
+{% block titre %}{{ ticket.titre }}{% endblock %}
+
+{% block contenu %}
+<h1>{{ ticket.titre }}</h1>
+<p>
+  Statut : {{ ticket.get_statut_display }} ·
+  Priorité : {{ ticket.get_priorite_display }} ·
+  Créé le {{ ticket.cree_le|date:"d/m/Y H:i" }}
+</p>
+{{ ticket.description|linebreaks }}
+<p><a href="{% url 'tickets:liste' %}">← Retour à la liste</a></p>
+{% endblock %}

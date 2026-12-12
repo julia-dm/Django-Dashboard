@@ -5,7 +5,8 @@ from . import views
 app_name = "tickets"
 
 urlpatterns = [
-    path("", views.accueil, name="accueil"),
-    path("a-propos/", views.a_propos, name="a_propos"),
+    path("", views.liste, name="liste"),
+    path("ticket/<int:pk>/", views.detail, name="detail"),
 ]
+
 

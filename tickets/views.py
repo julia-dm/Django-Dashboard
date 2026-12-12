@@ -1,8 +1,13 @@
-from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, render
+
+from .models import Ticket
 
 
-def accueil(request):
-    return HttpResponse("Bonjour, Django !")
+def liste(request):
+    tickets = Ticket.objects.all()
+    return render(request, "tickets/liste.html", {"tickets": tickets})
 
-def a_propos(request):
-    return HttpResponse("Application de tickets, TP CF2M")
+
+def detail(request, pk):
+    ticket = get_object_or_404(Ticket, pk=pk)
+    return render(request, "tickets/detail.html", {"ticket": ticket})
