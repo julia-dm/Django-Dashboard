@@ -22,3 +22,19 @@ def tableau(request):
             "tickets": Ticket.objects.filter(statut=code),
         })
     return render(request, "tickets/tableau.html", {"colonnes": colonnes})
+
+
+from django.shortcuts import get_object_or_404, redirect, render
+
+from .forms import TicketForm
+
+
+def creer(request):
+    if request.method == "POST":
+        form = TicketForm(request.POST)
+        if form.is_valid():
+            ticket = form.save()
+            return redirect("tickets:detail", pk=ticket.pk)
+    else:
+        form = TicketForm()
+    return render(request, "tickets/creer.html", {"form": form})
