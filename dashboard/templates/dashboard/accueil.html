@@ -1,0 +1,7 @@
+{% extends "dashboard/base.html" %}
+
+{% block contenu %}
+  <h1>{{ salutation }}, {{ user.first_name|default:user.username }} 👋</h1>
+  <p>{{ aujourdhui|date:"l j F Y"|capfirst }}</p>
+  <p>Ville météo : {{ profil.ville }}</p>
+{% endblock %}
