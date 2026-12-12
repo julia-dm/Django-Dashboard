@@ -1,7 +1,71 @@
 {% extends "dashboard/base.html" %}
 
+{% block style %}
+<style>
+  .entete h1 { margin: 0; font-size: 1.8rem; }
+  .entete p { margin: .2rem 0 1.5rem; color: var(--doux); }
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 1.25rem 1.35rem; max-width: 640px; }
+  .carte h2 { margin: 0 0 1rem; font-size: 1.05rem; }
+  .ajout { display: flex; gap: .5rem; margin-bottom: .8rem; flex-wrap: wrap; }
+  .ajout input[type=text] { flex: 1; min-width: 160px; }
+  .ajout input, .ajout select { font: inherit; padding: .5rem .7rem; border: 1px solid var(--bord); border-radius: 10px; background: var(--bg); }
+  .btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: .5rem .95rem; font: inherit; font-weight: 600; cursor: pointer; }
+  ul.taches { list-style: none; margin: 0; padding: 0; }
+  ul.taches li { display: flex; align-items: center; gap: .7rem; padding: .6rem .2rem; border-bottom: 1px solid var(--bord); }
+  ul.taches li:last-child { border-bottom: 0; }
+  ul.taches form { margin: 0; }
+  .titre { flex: 1; }
+  .prio { width: 8px; height: 8px; border-radius: 50%; }
+  .prio-1 { background: #ef4444; } .prio-2 { background: #f59e0b; } .prio-3 { background: #94a3b8; }
+  .echeance { font-size: .8rem; color: var(--doux); }
+  .echeance.retard { color: #ef4444; font-weight: 600; }
+  .case { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--bord); background: none;
+          cursor: pointer; display: grid; place-items: center; color: #fff; font-size: .8rem; padding: 0; }
+  .case.on { background: #10b981; border-color: #10b981; }
+  li.faite .titre { text-decoration: line-through; color: var(--doux); }
+  .suppr { background: none; border: 0; color: var(--doux); cursor: pointer; font-size: 1rem; opacity: 0; }
+  li:hover .suppr { opacity: .7; }
+  .vide { color: var(--doux); text-align: center; padding: 1.2rem 0; justify-content: center; }
+</style>
+{% endblock %}
+
 {% block contenu %}
-  <h1>{{ salutation }}, {{ user.first_name|default:user.username }} 👋</h1>
-  <p>{{ aujourdhui|date:"l j F Y"|capfirst }}</p>
-  <p>Ville météo : {{ profil.ville }}</p>
+  <div class="entete">
+    <h1>{{ salutation }}, {{ user.first_name|default:user.username }} 👋</h1>
+    <p>{{ aujourdhui|date:"l j F Y"|capfirst }} · Ville météo : {{ profil.ville }}</p>
+  </div>
+
+  <section class="carte">
+    <h2>To-do list</h2>
+
+    <form class="ajout" method="post" action="{% url 'dashboard:tache_ajouter' %}">
+      {% csrf_token %}
+      {{ tache_form.titre }}
+      {{ tache_form.priorite }}
+      {{ tache_form.echeance }}
+      <button class="btn">Ajouter</button>
+    </form>
+
+    <ul class="taches">
+      {% for t in taches %}
+        <li class="{% if t.faite %}faite{% endif %}">
+          <form method="post" action="{% url 'dashboard:tache_basculer' t.pk %}">
+            {% csrf_token %}
+            <button class="case{% if t.faite %} on{% endif %}" title="Basculer">{% if t.faite %}✓{% endif %}</button>
+          </form>
+          <span class="prio prio-{{ t.priorite }}" title="Priorité {{ t.get_priorite_display }}"></span>
+          <span class="titre">{{ t.titre }}</span>
+          {% if t.echeance %}
+            <span class="echeance{% if t.en_retard %} retard{% endif %}">{{ t.echeance|date:"j M" }}</span>
+          {% endif %}
+          <form method="post" action="{% url 'dashboard:tache_supprimer' t.pk %}">
+            {% csrf_token %}
+            <button class="suppr" title="Supprimer">✕</button>
+          </form>
+        </li>
+      {% empty %}
+        <li class="vide">Rien ici. Ajoutez votre première tâche ✍️</li>
+      {% endfor %}
+    </ul>
+  </section>
 {% endblock %}
