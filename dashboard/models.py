@@ -72,19 +72,6 @@ class Habitude(models.Model):
 
     def __str__(self):
         return self.nom
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="habitudes"
-    )
-    nom = models.CharField(max_length=80)
-    icone = models.CharField(max_length=8, default="✨")
-    couleur = models.CharField(max_length=7, choices=COULEURS, default="#10b981")
-    creee_le = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ["creee_le"]
-
-    def __str__(self):
-        return self.nom
 
     def jours_faits(self, depuis):
         return set(
@@ -101,3 +88,18 @@ class Habitude(models.Model):
             n += 1
             jour -= timedelta(days=1)
         return n
+
+
+class Pointage(models.Model):
+    habitude = models.ForeignKey(
+        Habitude, on_delete=models.CASCADE, related_name="pointages"
+    )
+    date = models.DateField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["habitude", "date"], name="un_pointage_par_jour")
+        ]
+
+    def __str__(self):
+        return f"{self.habitude} — {self.date}"
