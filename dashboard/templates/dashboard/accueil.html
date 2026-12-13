@@ -4,16 +4,24 @@
 <style>
   .entete h1 { margin: 0; font-size: 1.8rem; }
   .entete p { margin: .2rem 0 1.5rem; color: var(--doux); }
-  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 1.25rem 1.35rem; max-width: 640px; }
+  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: start; }
+  @media (max-width: 900px) { .grille { grid-template-columns: 1fr; } }
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 1.25rem 1.35rem; }
   .carte h2 { margin: 0 0 1rem; font-size: 1.05rem; }
   .ajout { display: flex; gap: .5rem; margin-bottom: .8rem; flex-wrap: wrap; }
-  .ajout input[type=text] { flex: 1; min-width: 160px; }
+  .ajout input[type=text] { flex: 1; min-width: 140px; }
+  .ajout input[name=icone] { flex: 0 0 3.2rem; min-width: 0; text-align: center; }
   .ajout input, .ajout select { font: inherit; padding: .5rem .7rem; border: 1px solid var(--bord); border-radius: 10px; background: var(--bg); }
   .btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: .5rem .95rem; font: inherit; font-weight: 600; cursor: pointer; }
+  form { margin: 0; }
+  .vide { color: var(--doux); text-align: center; padding: 1.2rem 0; }
+  .suppr { background: none; border: 0; color: var(--doux); cursor: pointer; font-size: 1rem; opacity: 0; }
+  li:hover .suppr, tr:hover .suppr { opacity: .7; }
+
+  /* Tâches */
   ul.taches { list-style: none; margin: 0; padding: 0; }
   ul.taches li { display: flex; align-items: center; gap: .7rem; padding: .6rem .2rem; border-bottom: 1px solid var(--bord); }
   ul.taches li:last-child { border-bottom: 0; }
-  ul.taches form { margin: 0; }
   .titre { flex: 1; }
   .prio { width: 8px; height: 8px; border-radius: 50%; }
   .prio-1 { background: #ef4444; } .prio-2 { background: #f59e0b; } .prio-3 { background: #94a3b8; }
@@ -23,9 +31,17 @@
           cursor: pointer; display: grid; place-items: center; color: #fff; font-size: .8rem; padding: 0; }
   .case.on { background: #10b981; border-color: #10b981; }
   li.faite .titre { text-decoration: line-through; color: var(--doux); }
-  .suppr { background: none; border: 0; color: var(--doux); cursor: pointer; font-size: 1rem; opacity: 0; }
-  li:hover .suppr { opacity: .7; }
-  .vide { color: var(--doux); text-align: center; padding: 1.2rem 0; justify-content: center; }
+
+  /* Habitudes */
+  table.habitudes { width: 100%; border-collapse: collapse; }
+  table.habitudes th { font-size: .72rem; color: var(--doux); font-weight: 500; padding-bottom: .4rem; }
+  table.habitudes th.auj { color: var(--texte); font-weight: 700; }
+  table.habitudes td { padding: .35rem 0; text-align: center; }
+  table.habitudes td.nom { text-align: left; white-space: nowrap; }
+  .point { width: 26px; height: 26px; border-radius: 8px; border: 0; cursor: pointer; background: #eceef3; color: #fff; font-size: .75rem; padding: 0; }
+  .point.on { background: var(--c); }
+  .point:hover { outline: 2px solid var(--c); }
+  .serie { font-size: .8rem; color: var(--doux); white-space: nowrap; }
 </style>
 {% endblock %}
 
@@ -35,37 +51,88 @@
     <p>{{ aujourdhui|date:"l j F Y"|capfirst }} · Ville météo : {{ profil.ville }}</p>
   </div>
 
-  <section class="carte">
-    <h2>To-do list</h2>
+  <div class="grille">
 
-    <form class="ajout" method="post" action="{% url 'dashboard:tache_ajouter' %}">
-      {% csrf_token %}
-      {{ tache_form.titre }}
-      {{ tache_form.priorite }}
-      {{ tache_form.echeance }}
-      <button class="btn">Ajouter</button>
-    </form>
+    {# ---------- To-do list ---------- #}
+    <section class="carte">
+      <h2>To-do list</h2>
+      <form class="ajout" method="post" action="{% url 'dashboard:tache_ajouter' %}">
+        {% csrf_token %}
+        {{ tache_form.titre }} {{ tache_form.priorite }} {{ tache_form.echeance }}
+        <button class="btn">Ajouter</button>
+      </form>
+      <ul class="taches">
+        {% for t in taches %}
+          <li class="{% if t.faite %}faite{% endif %}">
+            <form method="post" action="{% url 'dashboard:tache_basculer' t.pk %}">
+              {% csrf_token %}
+              <button class="case{% if t.faite %} on{% endif %}" title="Basculer">{% if t.faite %}✓{% endif %}</button>
+            </form>
+            <span class="prio prio-{{ t.priorite }}" title="Priorité {{ t.get_priorite_display }}"></span>
+            <span class="titre">{{ t.titre }}</span>
+            {% if t.echeance %}
+              <span class="echeance{% if t.en_retard %} retard{% endif %}">{{ t.echeance|date:"j M" }}</span>
+            {% endif %}
+            <form method="post" action="{% url 'dashboard:tache_supprimer' t.pk %}">
+              {% csrf_token %}
+              <button class="suppr" title="Supprimer">✕</button>
+            </form>
+          </li>
+        {% empty %}
+          <li class="vide">Rien ici. Ajoutez votre première tâche ✍️</li>
+        {% endfor %}
+      </ul>
+    </section>
 
-    <ul class="taches">
-      {% for t in taches %}
-        <li class="{% if t.faite %}faite{% endif %}">
-          <form method="post" action="{% url 'dashboard:tache_basculer' t.pk %}">
-            {% csrf_token %}
-            <button class="case{% if t.faite %} on{% endif %}" title="Basculer">{% if t.faite %}✓{% endif %}</button>
-          </form>
-          <span class="prio prio-{{ t.priorite }}" title="Priorité {{ t.get_priorite_display }}"></span>
-          <span class="titre">{{ t.titre }}</span>
-          {% if t.echeance %}
-            <span class="echeance{% if t.en_retard %} retard{% endif %}">{{ t.echeance|date:"j M" }}</span>
-          {% endif %}
-          <form method="post" action="{% url 'dashboard:tache_supprimer' t.pk %}">
-            {% csrf_token %}
-            <button class="suppr" title="Supprimer">✕</button>
-          </form>
-        </li>
-      {% empty %}
-        <li class="vide">Rien ici. Ajoutez votre première tâche ✍️</li>
-      {% endfor %}
-    </ul>
-  </section>
+    {# ---------- Habitudes ---------- #}
+    <section class="carte">
+      <h2>Habitudes</h2>
+      <form class="ajout" method="post" action="{% url 'dashboard:habitude_ajouter' %}">
+        {% csrf_token %}
+        {{ habitude_form.icone }} {{ habitude_form.nom }} {{ habitude_form.couleur }}
+        <button class="btn">Ajouter</button>
+      </form>
+
+      {% if habitudes %}
+        <table class="habitudes">
+          <thead>
+            <tr>
+              <th></th>
+              {% for j in habitudes.0.jours %}
+                <th class="{% if forloop.last %}auj{% endif %}">{{ j.court }}<br>{{ j.date|date:"j" }}</th>
+              {% endfor %}
+              <th></th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for h in habitudes %}
+              <tr style="--c: {{ h.obj.couleur }}">
+                <td class="nom">{{ h.obj.icone }} {{ h.obj.nom }}</td>
+                {% for j in h.jours %}
+                  <td>
+                    <form method="post" action="{% url 'dashboard:habitude_pointer' h.obj.pk %}">
+                      {% csrf_token %}
+                      <input type="hidden" name="date" value="{{ j.date|date:'Y-m-d' }}">
+                      <button class="point{% if j.fait %} on{% endif %}" title="{{ j.date|date:'l j F' }}">{% if j.fait %}✓{% endif %}</button>
+                    </form>
+                  </td>
+                {% endfor %}
+                <td class="serie">🔥 {{ h.serie }}</td>
+                <td>
+                  <form method="post" action="{% url 'dashboard:habitude_supprimer' h.obj.pk %}">
+                    {% csrf_token %}
+                    <button class="suppr" title="Supprimer">✕</button>
+                  </form>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      {% else %}
+        <p class="vide">Pas encore d'habitude. Essayez « 💧 Boire 2 L d'eau ».</p>
+      {% endif %}
+    </section>
+
+  </div>
+<pre>{{ calendrier }}</pre>
 {% endblock %}

@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Tache
+from .models import Habitude, Tache
 
 
 class TacheForm(forms.ModelForm):
@@ -10,4 +10,14 @@ class TacheForm(forms.ModelForm):
         widgets = {
             "titre": forms.TextInput(attrs={"placeholder": "Nouvelle tâche…", "autocomplete": "off"}),
             "echeance": forms.DateInput(attrs={"type": "date"}),
+        }
+
+
+class HabitudeForm(forms.ModelForm):
+    class Meta:
+        model = Habitude
+        fields = ["icone", "nom", "couleur"]
+        widgets = {
+            "icone": forms.TextInput(attrs={"maxlength": 8}),
+            "nom": forms.TextInput(attrs={"placeholder": "Nouvelle habitude…", "autocomplete": "off"}),
         }
