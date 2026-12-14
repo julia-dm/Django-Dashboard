@@ -9,7 +9,7 @@ class TacheForm(forms.ModelForm):
         fields = ["titre", "priorite", "echeance"]
         widgets = {
             "titre": forms.TextInput(attrs={"placeholder": "Nouvelle tâche…", "autocomplete": "off"}),
-            "echeance": forms.DateInput(attrs={"type": "date"}),
+                       "echeance": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         }
 
 

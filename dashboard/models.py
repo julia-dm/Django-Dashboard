@@ -19,15 +19,6 @@ COULEURS = [
     ("#ec4899", "Rose"),
 ]
 
-class Profil(models.Model):
-    user = models.OneToOneField(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="profil"
-    )
-    ville = models.CharField(max_length=80, default="Bruxelles")
-    couleur = models.CharField(max_length=7, choices=COULEURS, default="#6366f1")
-
-    def __str__(self):
-        return f"Profil de {self.user}"
 
 class Tache(models.Model):
     user = models.ForeignKey(

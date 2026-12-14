@@ -1,0 +1,48 @@
+{# ---------- Habitudes ---------- #}
+<section class="carte">
+  <h2>Habitudes</h2>
+  <form class="ajout" method="post" action="{% url 'dashboard:habitude_ajouter' %}">
+    {% csrf_token %}
+    {{ habitude_form.icone }} {{ habitude_form.nom }} {{ habitude_form.couleur }}
+    <button class="btn">Ajouter</button>
+  </form>
+
+  {% if habitudes %}
+    <table class="habitudes">
+      <thead>
+        <tr>
+          <th></th>
+          {% for j in habitudes.0.jours %}
+            <th class="{% if forloop.last %}auj{% endif %}">{{ j.court }}<br>{{ j.date|date:"j" }}</th>
+          {% endfor %}
+          <th></th><th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for h in habitudes %}
+          <tr style="--c: {{ h.obj.couleur }}">
+            <td class="nom">{{ h.obj.icone }} {{ h.obj.nom }}</td>
+            {% for j in h.jours %}
+              <td>
+                <form method="post" action="{% url 'dashboard:habitude_pointer' h.obj.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="date" value="{{ j.date|date:'Y-m-d' }}">
+                  <button class="point{% if j.fait %} on{% endif %}" title="{{ j.date|date:'l j F' }}">{% if j.fait %}✓{% endif %}</button>
+                </form>
+              </td>
+            {% endfor %}
+            <td class="serie">🔥 {{ h.serie }}</td>
+            <td>
+              <form method="post" action="{% url 'dashboard:habitude_supprimer' h.obj.pk %}">
+                {% csrf_token %}
+                <button class="suppr" title="Supprimer">✕</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="vide">Pas encore d'habitude. Essayez « 💧 Boire 2 L d'eau ».</p>
+  {% endif %}
+</section>

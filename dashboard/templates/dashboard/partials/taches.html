@@ -1,0 +1,30 @@
+{# ---------- To-do list ---------- #}
+<section class="carte">
+  <h2>To-do list</h2>
+  <form class="ajout" method="post" action="{% url 'dashboard:tache_ajouter' %}">
+    {% csrf_token %}
+    {{ tache_form.titre }} {{ tache_form.priorite }} {{ tache_form.echeance }}
+    <button class="btn">Ajouter</button>
+  </form>
+  <ul class="taches">
+    {% for t in taches %}
+      <li class="{% if t.faite %}faite{% endif %}">
+        <form method="post" action="{% url 'dashboard:tache_basculer' t.pk %}">
+          {% csrf_token %}
+          <button class="case{% if t.faite %} on{% endif %}" title="Basculer">{% if t.faite %}✓{% endif %}</button>
+        </form>
+        <span class="prio prio-{{ t.priorite }}" title="Priorité {{ t.get_priorite_display }}"></span>
+        <span class="titre">{{ t.titre }}</span>
+        {% if t.echeance %}
+          <span class="echeance{% if t.en_retard %} retard{% endif %}">{{ t.echeance|date:"j M" }}</span>
+        {% endif %}
+        <form method="post" action="{% url 'dashboard:tache_supprimer' t.pk %}">
+          {% csrf_token %}
+          <button class="suppr" title="Supprimer">✕</button>
+        </form>
+      </li>
+    {% empty %}
+      <li class="vide">Rien ici. Ajoutez votre première tâche ✍️</li>
+    {% endfor %}
+  </ul>
+</section>

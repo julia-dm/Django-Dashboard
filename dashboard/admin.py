@@ -1,11 +1,6 @@
 from django.contrib import admin
 
-from .models import Habitude, Profil, Tache
-
-
-class ProfilAdmin(admin.ModelAdmin):
-    list_display = ["user", "ville", "couleur"]
-
+from .models import Habitude, Tache
 
 class TacheAdmin(admin.ModelAdmin):
     list_display = ["titre", "user", "priorite", "echeance", "faite"]
@@ -18,6 +13,5 @@ class HabitudeAdmin(admin.ModelAdmin):
     list_filter = ["user"]
 
 
-admin.site.register(Profil, ProfilAdmin)
 admin.site.register(Tache, TacheAdmin)
 admin.site.register(Habitude, HabitudeAdmin)

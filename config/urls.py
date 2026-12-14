@@ -19,7 +19,8 @@ from django.urls import include, path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    # login / logout pages, already made by Django
     path("comptes/", include("django.contrib.auth.urls")),
-     path("dashboard/", include("dashboard.urls")),
-    path("", include("tickets.urls")),
+    # my app, on the home page
+    path("", include("dashboard.urls")),
 ]
