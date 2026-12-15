@@ -27,7 +27,7 @@ SECRET_KEY = os.environ["SECRET_KEY"]
 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DEBUG") == "True"  # True only if .env says DEBUG=True
 
 ALLOWED_HOSTS = []
 

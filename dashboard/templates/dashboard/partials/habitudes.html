@@ -1,4 +1,4 @@
-{# ---------- Habitudes ---------- #}
+{# Habits: one line per habit, one column per day #}
 <section class="carte">
   <h2>Habitudes</h2>
   <form class="ajout" method="post" action="{% url 'dashboard:habitude_ajouter' %}">
@@ -26,6 +26,7 @@
               <td>
                 <form method="post" action="{% url 'dashboard:habitude_pointer' h.obj.pk %}">
                   {% csrf_token %}
+                  {# hidden field: the day I click #}
                   <input type="hidden" name="date" value="{{ j.date|date:'Y-m-d' }}">
                   <button class="point{% if j.fait %} on{% endif %}" title="{{ j.date|date:'l j F' }}">{% if j.fait %}✓{% endif %}</button>
                 </form>

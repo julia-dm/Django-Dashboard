@@ -6,6 +6,7 @@
 {% endblock %}
 
 {% block contenu %}
+  {# the 3 blocks of the page are in the "partials" folder #}
   <div class="entete">
     <h1>{{ salutation }}, {{ user.first_name|default:user.username }} 👋</h1>
     <p>{{ aujourdhui|date:"l j F Y"|capfirst }}</p>

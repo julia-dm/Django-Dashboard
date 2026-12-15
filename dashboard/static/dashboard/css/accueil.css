@@ -1,61 +1,62 @@
+/* Page layout: title, 2 columns, cards, forms */
 .entete h1 { margin: 0; font-size: 1.8rem; }
-  .entete p { margin: .2rem 0 1.5rem; color: var(--doux); }
-  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: start; }
-  @media (max-width: 900px) { .grille { grid-template-columns: 1fr; } }
-  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 1.25rem 1.35rem; }
-  .carte h2 { margin: 0 0 1rem; font-size: 1.05rem; }
-  .ajout { display: flex; gap: .5rem; margin-bottom: .8rem; flex-wrap: wrap; }
-  .ajout input[type=text] { flex: 1; min-width: 140px; }
-  .ajout input[name=icone] { flex: 0 0 3.2rem; min-width: 0; text-align: center; }
-  .ajout input, .ajout select { font: inherit; padding: .5rem .7rem; border: 1px solid var(--bord); border-radius: 10px; background: var(--bg); }
-  .btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: .5rem .95rem; font: inherit; font-weight: 600; cursor: pointer; }
-  form { margin: 0; }
-  .vide { color: var(--doux); text-align: center; padding: 1.2rem 0; }
-  .suppr { background: none; border: 0; color: var(--doux); cursor: pointer; font-size: 1rem; opacity: 0; }
-  li:hover .suppr, tr:hover .suppr { opacity: .7; }
+.entete p { margin: .2rem 0 1.5rem; color: var(--doux); }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; align-items: start; }
+@media (max-width: 900px) { .grille { grid-template-columns: 1fr; } }
+.carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 16px; padding: 1.25rem 1.35rem; }
+.carte h2 { margin: 0 0 1rem; font-size: 1.05rem; }
+.ajout { display: flex; gap: .5rem; margin-bottom: .8rem; flex-wrap: wrap; }
+.ajout input[type=text] { flex: 1; min-width: 140px; }
+.ajout input[name=icone] { flex: 0 0 3.2rem; min-width: 0; text-align: center; }
+.ajout input, .ajout select { font: inherit; padding: .5rem .7rem; border: 1px solid var(--bord); border-radius: 10px; background: var(--bg); }
+.btn { background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: .5rem .95rem; font: inherit; font-weight: 600; cursor: pointer; }
+form { margin: 0; }
+.vide { color: var(--doux); text-align: center; padding: 1.2rem 0; }
+.suppr { background: none; border: 0; color: var(--doux); cursor: pointer; font-size: 1rem; opacity: 0; }
+li:hover .suppr, tr:hover .suppr { opacity: .7; }
 
-  /* Tâches */
-  ul.taches { list-style: none; margin: 0; padding: 0; }
-  ul.taches li { display: flex; align-items: center; gap: .7rem; padding: .6rem .2rem; border-bottom: 1px solid var(--bord); }
-  ul.taches li:last-child { border-bottom: 0; }
-  .titre { flex: 1; }
-  .prio { width: 8px; height: 8px; border-radius: 50%; }
-  .prio-1 { background: #ef4444; } .prio-2 { background: #f59e0b; } .prio-3 { background: #94a3b8; }
-  .echeance { font-size: .8rem; color: var(--doux); }
-  .echeance.retard { color: #ef4444; font-weight: 600; }
-  .case { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--bord); background: none;
-          cursor: pointer; display: grid; place-items: center; color: #fff; font-size: .8rem; padding: 0; }
-  .case.on { background: #10b981; border-color: #10b981; }
-  li.faite .titre { text-decoration: line-through; color: var(--doux); }
+/* To-do list */
+ul.taches { list-style: none; margin: 0; padding: 0; }
+ul.taches li { display: flex; align-items: center; gap: .7rem; padding: .6rem .2rem; border-bottom: 1px solid var(--bord); }
+ul.taches li:last-child { border-bottom: 0; }
+.titre { flex: 1; }
+.prio { width: 8px; height: 8px; border-radius: 50%; }
+.prio-1 { background: #ef4444; } .prio-2 { background: #f59e0b; } .prio-3 { background: #94a3b8; }
+.echeance { font-size: .8rem; color: var(--doux); }
+.echeance.retard { color: #ef4444; font-weight: 600; }
+.case { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--bord); background: none;
+      cursor: pointer; display: grid; place-items: center; color: #fff; font-size: .8rem; padding: 0; }
+.case.on { background: #10b981; border-color: #10b981; }
+li.faite .titre { text-decoration: line-through; color: var(--doux); }
 
-  /* Habitudes */
-  table.habitudes { width: 100%; border-collapse: collapse; }
-  table.habitudes th { font-size: .72rem; color: var(--doux); font-weight: 500; padding-bottom: .4rem; }
-  table.habitudes th.auj { color: var(--texte); font-weight: 700; }
-  table.habitudes td { padding: .35rem 0; text-align: center; }
-  table.habitudes td.nom { text-align: left; white-space: nowrap; }
-  .point { width: 26px; height: 26px; border-radius: 8px; border: 0; cursor: pointer; background: #eceef3; color: #fff; font-size: .75rem; padding: 0; }
-  .point.on { background: var(--c); }
-  .point:hover { outline: 2px solid var(--c); }
-  .serie { font-size: .8rem; color: var(--doux); white-space: nowrap; }
+/* Habits */
+table.habitudes { width: 100%; border-collapse: collapse; }
+table.habitudes th { font-size: .72rem; color: var(--doux); font-weight: 500; padding-bottom: .4rem; }
+table.habitudes th.auj { color: var(--texte); font-weight: 700; }
+table.habitudes td { padding: .35rem 0; text-align: center; }
+table.habitudes td.nom { text-align: left; white-space: nowrap; }
+.point { width: 26px; height: 26px; border-radius: 8px; border: 0; cursor: pointer; background: #eceef3; color: #fff; font-size: .75rem; padding: 0; }
+.point.on { background: var(--c); }
+.point:hover { outline: 2px solid var(--c); }
+.serie { font-size: .8rem; color: var(--doux); white-space: nowrap; }
 
-  /* Colonne de droite + calendrier */
-  .colonne { display: flex; flex-direction: column; gap: 1.1rem; }
-  .cal-titre { display: flex; align-items: center; justify-content: space-between; }
-  .cal-titre a { color: var(--doux); font-size: 1.3rem; padding: 0 .5rem; border-radius: 8px; text-decoration: none; }
-  .cal-titre a:hover { background: #f1f2f6; color: var(--texte); }
-  .cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
-  .cal-entete { font-size: .7rem; color: var(--doux); text-align: center; padding-bottom: .2rem; }
-  .cal-jour { height: 42px; border-radius: 8px; padding: .2rem; display: flex; flex-direction: column;
-              align-items: center; gap: 2px; background: #f7f8fa; color: inherit; text-decoration: none; }
-  .cal-jour:hover { background: #eef0ff; }
-  .cal-jour.hors-mois { opacity: .35; }
-  .cal-jour.auj { outline: 2px solid var(--accent); background: #fff; }
-  .cal-jour.auj .cal-num { color: var(--accent); font-weight: 700; }
-  .cal-jour.choisi { background: var(--accent); }
-  .cal-jour.choisi .cal-num { color: #fff; font-weight: 700; }
-  .cal-num { font-size: .75rem; color: var(--doux); }
-  .cal-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
-  .cal-point { width: 7px; height: 7px; border-radius: 50%; }
-  .cal-point.faite { opacity: .3; }
-  .cal-point.retard { outline: 2px solid #ef4444; outline-offset: 1px; }
+/* Right column and calendar */
+.colonne { display: flex; flex-direction: column; gap: 1.1rem; }
+.cal-titre { display: flex; align-items: center; justify-content: space-between; }
+.cal-titre a { color: var(--doux); font-size: 1.3rem; padding: 0 .5rem; border-radius: 8px; text-decoration: none; }
+.cal-titre a:hover { background: #f1f2f6; color: var(--texte); }
+.cal-grille { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.cal-entete { font-size: .7rem; color: var(--doux); text-align: center; padding-bottom: .2rem; }
+.cal-jour { height: 42px; border-radius: 8px; padding: .2rem; display: flex; flex-direction: column;
+            align-items: center; gap: 2px; background: #f7f8fa; color: inherit; text-decoration: none; }
+.cal-jour:hover { background: #eef0ff; }
+.cal-jour.hors-mois { opacity: .35; }
+.cal-jour.auj { outline: 2px solid var(--accent); background: #fff; }
+.cal-jour.auj .cal-num { color: var(--accent); font-weight: 700; }
+.cal-jour.choisi { background: var(--accent); }
+.cal-jour.choisi .cal-num { color: #fff; font-weight: 700; }
+.cal-num { font-size: .75rem; color: var(--doux); }
+.cal-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.cal-point { width: 7px; height: 7px; border-radius: 50%; }
+.cal-point.faite { opacity: .3; }
+.cal-point.retard { outline: 2px solid #ef4444; outline-offset: 1px; }

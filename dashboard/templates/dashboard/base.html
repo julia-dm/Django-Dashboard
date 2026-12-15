@@ -1,5 +1,6 @@
 {% load static %}<!doctype html>
-<html lang="fr" style="--accent: {{ profil.couleur|default:'#6366f1' }}">
+{# base of all my pages: the menu and the main css #}
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +12,7 @@
   <nav>
     <a class="logo" href="{% url 'dashboard:accueil' %}">Mon espace</a>
     <a href="{% url 'dashboard:accueil' %}">Tableau de bord</a>
+    {# logout must be a POST form #}
     <form method="post" action="{% url 'logout' %}">
       {% csrf_token %}
       <button>Déconnexion</button>

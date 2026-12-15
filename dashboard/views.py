@@ -10,6 +10,7 @@ from django.views.decorators.http import require_POST
 from .forms import HabitudeForm, TacheForm
 from .models import Habitude, Pointage, Tache
 
+# short names of the days, Monday first
 JOURS_COURTS = ["Lu", "Ma", "Me", "Je", "Ve", "Sa", "Di"]
 
 
@@ -83,7 +84,7 @@ def accueil(request):
             })
         calendrier.append(ligne)
 
-    # ---- Task form: today's date, or the day I clicked ----
+    # the task form: today's date, or the day I clicked
     if jour_choisi:
         tache_form = TacheForm(initial={"echeance": jour_choisi})
     else:
@@ -106,8 +107,8 @@ def accueil(request):
     return render(request, "dashboard/accueil.html", contexte)
 
 
-# ===== Tasks =====
-# Only POST (a form with the csrf token), then back to the dashboard
+# ---- Tasks ----
+# These views only accept POST (a form), then they go back to the dashboard
 
 @login_required
 @require_POST
@@ -137,7 +138,7 @@ def tache_supprimer(request, pk):
     return redirect("dashboard:accueil")
 
 
-# ===== Habits =====
+# ---- Habits ----
 
 @login_required
 @require_POST

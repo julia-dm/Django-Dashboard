@@ -1,4 +1,4 @@
-{# ---------- Calendrier ---------- #}
+{# Calendar of the month: a task with a deadline is a small dot on its day #}
 <section class="carte calendrier">
   <h2 class="cal-titre">
     <a href="?mois={{ mois_precedent|date:'Y-m' }}" title="Mois précédent">‹</a>
@@ -11,6 +11,7 @@
     {% endfor %}
     {% for semaine in calendrier %}
       {% for jour in semaine %}
+        {# click on a day -> its date goes in the task form #}
         <a href="?mois={{ mois_affiche|date:'Y-m' }}&jour={{ jour.date|date:'Y-m-d' }}"
            class="cal-jour{% if not jour.dans_le_mois %} hors-mois{% endif %}{% if jour.aujourdhui %} auj{% endif %}{% if jour.date == jour_choisi %} choisi{% endif %}"
            title="Ajouter une tâche le {{ jour.date|date:'j F' }}">

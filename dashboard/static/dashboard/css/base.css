@@ -1,15 +1,37 @@
- :root {
-      --accent: {{ profil.couleur|default:"#6366f1" }};
-      --bg: #f4f5f8; --carte: #ffffff; --texte: #1f2430; --doux: #6b7280; --bord: #e6e8ee;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-           background: var(--bg); color: var(--texte); line-height: 1.45; }
-    a { color: var(--accent); text-decoration: none; }
-    nav { display: flex; align-items: center; gap: 1.25rem; padding: .9rem 2rem;
-          background: var(--carte); border-bottom: 1px solid var(--bord); }
-    nav .logo { font-weight: 700; color: var(--texte); margin-right: auto; }
-    nav a, nav button { color: var(--doux); font-size: .92rem; }
-    nav button { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
-    nav form { margin: 0; }
-    main { max-width: 1180px; margin: 0 auto; padding: 1.75rem 2rem 3rem; }
+/* Colors used on all the pages */
+:root {
+  --accent: #6366f1;
+  --bg: #f4f5f8;
+  --carte: #ffffff;
+  --texte: #1f2430;
+  --doux: #6b7280;
+  --bord: #e6e8ee;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--texte);
+  line-height: 1.45;
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+/* Menu at the top */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: .9rem 2rem;
+  background: var(--carte);
+  border-bottom: 1px solid var(--bord);
+}
+nav .logo { font-weight: 700; color: var(--texte); margin-right: auto; }
+nav a, nav button { color: var(--doux); font-size: .92rem; }
+nav button { background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+nav form { margin: 0; }
+
+main { max-width: 1180px; margin: 0 auto; padding: 1.75rem 2rem 3rem; }

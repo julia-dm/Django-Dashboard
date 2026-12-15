@@ -24,6 +24,7 @@
       <p class="erreur">Nom d'utilisateur ou mot de passe incorrect.</p>
     {% endif %}
 
+    {# Django checks the username and the password for me #}
     <form method="post">
       {% csrf_token %}
       <label for="id_username">Nom d'utilisateur</label>

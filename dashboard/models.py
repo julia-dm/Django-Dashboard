@@ -4,12 +4,14 @@ from django.conf import settings
 from django.db import models
 from django.utils import timezone
 
+# Priority of a task: the number is saved, the word is shown
 PRIORITES = [
     (1, "Haute"),
     (2, "Normale"),
     (3, "Basse"),
 ]
 
+# Colors you can choose for a habit
 COULEURS = [
     ("#6366f1", "Indigo"),
     ("#10b981", "Vert"),
@@ -20,39 +22,43 @@ COULEURS = [
 ]
 
 
+# A task of my to-do list
 class Tache(models.Model):
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="taches"
-    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     titre = models.CharField(max_length=200)
     priorite = models.PositiveSmallIntegerField(choices=PRIORITES, default=2)
-    echeance = models.DateField(null=True, blank=True)
+    echeance = models.DateField(null=True, blank=True)  # deadline, not required
     faite = models.BooleanField(default=False)
     creee_le = models.DateTimeField(auto_now_add=True)
     faite_le = models.DateTimeField(null=True, blank=True)
 
     class Meta:
+        # not done first, then by priority, then by deadline
         ordering = ["faite", "priorite", "echeance", "-creee_le"]
 
     def __str__(self):
         return self.titre
 
+    # click on the checkbox: done <-> not done
     def basculer(self):
-        self.faite = not self.faite
-        self.faite_le = timezone.now() if self.faite else None
-        self.save(update_fields=["faite", "faite_le"])
+        if self.faite:
+            self.faite = False
+            self.faite_le = None
+        else:
+            self.faite = True
+            self.faite_le = timezone.now()
+        self.save()
 
-    @property
+    # the deadline is passed and the task is still not done
     def en_retard(self):
-        return (
-            not self.faite
-            and self.echeance is not None
-            and self.echeance < timezone.localdate()
-        )
+        if self.faite or self.echeance is None:
+            return False
+        return self.echeance < timezone.localdate()
+
+
+# A habit I want to do every day
 class Habitude(models.Model):
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="habitudes"
-    )
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     nom = models.CharField(max_length=80)
     icone = models.CharField(max_length=8, default="✨")
     couleur = models.CharField(max_length=7, choices=COULEURS, default="#10b981")
@@ -64,33 +70,41 @@ class Habitude(models.Model):
     def __str__(self):
         return self.nom
 
+    # list of the days where this habit is checked, from "depuis" until today
     def jours_faits(self, depuis):
-        return set(
-            self.pointages.filter(date__gte=depuis).values_list("date", flat=True)
-        )
+        jours = []
+        for p in Pointage.objects.filter(habitude=self, date__gte=depuis):
+            jours.append(p.date)
+        return jours
 
+    # streak: how many days in a row the habit is checked
     def serie(self):
+        jours = []
+        for p in Pointage.objects.filter(habitude=self):
+            jours.append(p.date)
+
         jour = timezone.localdate()
-        dates = set(self.pointages.values_list("date", flat=True))
-        if jour not in dates:
-            jour -= timedelta(days=1)
+        if jour not in jours:
+            # today is not checked yet, so I start from yesterday
+            jour = jour - timedelta(days=1)
+
         n = 0
-        while jour in dates:
-            n += 1
-            jour -= timedelta(days=1)
+        while jour in jours:
+            n = n + 1
+            jour = jour - timedelta(days=1)
         return n
 
 
+# One check: "this habit was done on this day"
 class Pointage(models.Model):
-    habitude = models.ForeignKey(
-        Habitude, on_delete=models.CASCADE, related_name="pointages"
-    )
+    habitude = models.ForeignKey(Habitude, on_delete=models.CASCADE)
     date = models.DateField()
 
     class Meta:
+        # only one check per habit and per day
         constraints = [
             models.UniqueConstraint(fields=["habitude", "date"], name="un_pointage_par_jour")
         ]
 
     def __str__(self):
-        return f"{self.habitude} — {self.date}"
+        return f"{self.habitude} - {self.date}"
