@@ -1,1 +1,13 @@
+[project]
+name = "django-dashboard"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "Django==5.2.20",
+    "python-dotenv",
+    "psycopg[binary]",
+]
+
+# run the migrations on each deploy
+[tool.vercel.scripts]
 build = "python manage.py migrate"
